@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Privacy Policy — BTK Analytics</title>
+  <meta name="description" content="Privacy Policy for the private, locally operated BTK Analytics YouTube API Client." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="wrap legal">
+    <header class="site">
+      <a class="brand" href="index.html">BTK Analytics</a>
+      <nav>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+      </nav>
+    </header>
+
+    <h1>Privacy Policy</h1>
+    <p class="note">Last updated: 28 November 2026 (Europe/Sarajevo).</p>
+    <p>
+      This Privacy Policy applies to the <strong>BTK Analytics</strong> desktop API Client.
+      By using BTK Analytics features, you agree to this Privacy Policy.
+      Operators should review this policy before authorizing Google access or enabling local tools.
+    </p>
+
+    <h2>1. Operator / contact</h2>
+    <p>
+      BTK Analytics is a private, single-operator API Client for the Beyond the Known YouTube channel
+      (<code>UCrgNlzJ-iL95fajl71mGd2w</code>). It is not a multi-tenant public SaaS product.
+    </p>
+    <p>
+      Privacy contact:
+      <a href="mailto:hpadnan91@gmail.com">hpadnan91@gmail.com</a>
+    </p>
+
+    <h2>2. YouTube API Services disclosure</h2>
+    <p>
+      BTK Analytics <strong>uses YouTube API Services</strong>.
+      Use of those services is subject to the
+      <a href="http://www.google.com/policies/privacy">Google Privacy Policy</a>
+      (<a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a>).
+    </p>
+
+    <h2>3. Google user data we access (Authorized Data)</h2>
+    <p>When you authorize the Desktop OAuth client, BTK Analytics requests only these read-only scopes:</p>
+    <ul>
+      <li><code>https://www.googleapis.com/auth/youtube.readonly</code></li>
+      <li><code>https://www.googleapis.com/auth/yt-analytics.readonly</code></li>
+    </ul>
+    <p>With that authorization, the client may access:</p>
+    <ul>
+      <li>YouTube Data API metadata and public/authorized statistics for the authorizing channel and its videos.</li>
+      <li>YouTube Analytics API aggregates for the authorizing channel (for example views, engaged views where returned, watch time, average view duration/percentage, likes, comments, shares, subscribers gained/lost, retention curves, traffic sources, geography, and devices).</li>
+    </ul>
+    <p>The client does <strong>not</strong> request upload, edit, delete, live-management, or monetary/revenue OAuth scopes.</p>
+
+    <h2>4. Non-authorized / public API data</h2>
+    <p>
+      Some tools can request <strong>public</strong> YouTube Data API statistics for other channels
+      (for example competitor public subscriber/view/video counts) without accessing those channels’ private analytics.
+      Public Non-Authorized Data is used only for operator-facing comparisons and is subject to YouTube’s refresh/deletion limits for Non-Authorized Data.
+    </p>
+
+    <h2>5. How data is used</h2>
+    <ul>
+      <li>To show analytics to the authorizing operator via local MCP tools and an optional local dashboard.</li>
+      <li>To store local historical observations for freshness, velocity, and quality reporting on the operator’s computer.</li>
+      <li>To run an optional local collector process that the operator enables.</li>
+    </ul>
+    <p>
+      Some displayed values (for example views-per-hour velocity, early-distribution heuristics, or outlier z-scores)
+      are <strong>BTK-derived calculations</strong> computed locally from stored observations or public counters.
+      They are <strong>not</strong> YouTube-published metrics unless explicitly labeled as coming from a YouTube API response.
+    </p>
+    <p>We do not sell YouTube user data. We do not use YouTube user data for advertising profiling. The client does not serve third-party ads.</p>
+
+    <h2>6. Storage location and security</h2>
+    <ul>
+      <li><strong>OAuth tokens:</strong> stored encrypted at rest (Fernet) in a local token file on the operator’s machine.</li>
+      <li><strong>Analytics observations / caches:</strong> stored in a local SQLite database on the operator’s machine.</li>
+      <li><strong>Optional encrypted SQLite backups:</strong> may be created locally by the operator; they remain on the operator’s machine unless the operator copies them elsewhere.</li>
+      <li><strong>MCP authentication:</strong> a separate localhost Bearer token protects the local MCP server; it is not a Google credential.</li>
+      <li>The MCP server is designed to bind to <strong>localhost only</strong>.</li>
+    </ul>
+
+    <h2>7. Sharing and third parties (including optional ChatGPT)</h2>
+    <p>
+      Authorized YouTube analytics stay on the operator’s machine by default.
+      If the operator enables the optional <strong>OpenAI Secure MCP Tunnel</strong> and connects ChatGPT to the local MCP server,
+      tool responses (which may include Authorized Analytics data and local derived calculations) can be transmitted to
+      the operator’s ChatGPT session over that tunnel for the operator’s own use.
+      That transfer happens only when the operator configures and runs the tunnel; it is not automatic cloud hosting by BTK Analytics.
+    </p>
+    <p>We do not share YouTube user data with advertisers or data brokers.</p>
+
+    <h2>8. Cookies and device collection</h2>
+    <p>
+      This static documentation website does not set advertising or analytics cookies.
+      The desktop client stores application files (encrypted tokens, SQLite) on the operator’s device; it does not place advertising cookies in a browser.
+    </p>
+
+    <h2>9. Google Limited Use / User Data Policy</h2>
+    <p>
+      Google user data obtained via Google APIs is used only to provide or improve user-facing features of BTK Analytics that are prominent in the authorizing interface,
+      consistent with the
+      <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>
+      (including Limited Use requirements for restricted scopes where applicable).
+      Data is not sold and is not used for independent advertising.
+    </p>
+
+    <h2>10. Revoking Google authorization</h2>
+    <p>
+      In addition to deleting local data (below), you can revoke BTK Analytics access to your Google Account here:
+      <a href="https://security.google.com/settings/security/permissions">https://security.google.com/settings/security/permissions</a>.
+    </p>
+    <p>
+      After Google-side revocation, stored Authorized Data associated with that consent must be deleted according to YouTube API Services Developer Policies
+      (as soon as possible; within the policy windows described by YouTube).
+    </p>
+
+    <h2>11. Local data deletion procedure</h2>
+    <p>
+      Deleting data stored by BTK Analytics does <strong>not</strong> delete any data stored by YouTube.
+      To change or delete content on YouTube itself, use YouTube Studio or another authorized YouTube application.
+    </p>
+    <p>To delete locally stored BTK Analytics data on the operator machine:</p>
+    <ol>
+      <li>Stop the MCP server, local dashboard, and collector processes if running.</li>
+      <li>Delete or clear the local encrypted token store file under the analytics project <code>data/tokens/</code> directory.</li>
+      <li>Delete or clear the local SQLite database file configured for analytics snapshots/history (default under the project <code>data/</code> directory).</li>
+      <li>Delete any local encrypted backups under <code>data/backups/</code> if present.</li>
+      <li>Optionally revoke Google access via the permissions link in section 10.</li>
+    </ol>
+    <p>
+      A dedicated in-product delete/revoke automation path is a compliance backlog item; until then, the file-deletion steps above are the supported local deletion method.
+      Operator-requested deletion of locally stored user-related data should be completed as soon as possible and within <strong>7 calendar days</strong>.
+    </p>
+
+    <h2>12. Retention notes</h2>
+    <ul>
+      <li><strong>Authorized own-channel statistics</strong> retrieved with OAuth may be retained for analytics history, subject to periodic reconfirmation of authorization and deleted-video checks required by YouTube policy.</li>
+      <li><strong>Other Authorized metadata</strong> (for example titles stored locally) must be refreshed or deleted within <strong>30 calendar days</strong> unless a narrower rule applies.</li>
+      <li><strong>Non-Authorized / public competitor statistics</strong> must not be retained longer than <strong>30 calendar days</strong> without refresh or deletion.</li>
+    </ul>
+
+    <h2>13. Children</h2>
+    <p>BTK Analytics is intended only for the adult channel operator.</p>
+
+    <h2>14. Changes</h2>
+    <p>If practices change, this Privacy Policy will be updated and the “Last updated” date will change. Material new uses of Google user data require renewed acceptance.</p>
+
+    <footer class="site">
+      <p><a href="index.html">Home</a> · <a href="terms.html">Terms</a></p>
+    </footer>
+  </div>
+</body>
+</html>

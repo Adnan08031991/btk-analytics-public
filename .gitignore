@@ -1,0 +1,10 @@
+# Never commit secrets into the public Pages repo
+.env
+.env.*
+*.enc
+*.sqlite
+*.sqlite3
+*.db
+client_secret*.json
+**/tokens/
+**/backups/
