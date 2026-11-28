@@ -70,9 +70,16 @@
       <li>To run an optional local collector process that the operator enables.</li>
     </ul>
     <p>
-      Some displayed values (for example views-per-hour velocity, early-distribution heuristics, or outlier z-scores)
-      are <strong>BTK-derived calculations</strong> computed locally from stored observations or public counters.
+      Some displayed values (for example standard views-per-hour velocity from stored observations)
+      are <strong>BTK-derived calculations</strong> using simple mathematical operations on API-sourced counters.
       They are <strong>not</strong> YouTube-published metrics unless explicitly labeled as coming from a YouTube API response.
+    </p>
+    <p>
+      Advanced derived metrics (including early-distribution “wave” detection, z-score outlier scoring,
+      custom performance scores, revenue projections, and sentiment analysis from API data) are
+      <strong>disabled by default</strong> and are not offered as product features until YouTube
+      Analytics &amp; Reporting / III.L approval is obtained. A configuration switch alone is not legal permission.
+      OAuth Production publishing does not grant that approval.
     </p>
     <p>We do not sell YouTube user data. We do not use YouTube user data for advertising profiling. The client does not serve third-party ads.</p>
 
@@ -81,6 +88,9 @@
       <li><strong>OAuth tokens:</strong> stored encrypted at rest (Fernet) in a local token file on the operator’s machine.</li>
       <li><strong>Analytics observations / caches:</strong> stored in a local SQLite database on the operator’s machine.</li>
       <li><strong>Optional encrypted SQLite backups:</strong> may be created locally by the operator; they remain on the operator’s machine unless the operator copies them elsewhere.</li>
+      <li><strong>Backup compliance:</strong> encrypted backups inherit deletion obligations for data that must be deleted; after any restore, outstanding deletion requirements are applied before restored data is used.</li>
+      <li><strong>Encryption keys:</strong> the local Fernet key used for tokens/backups is kept separate from off-device backup copies.</li>
+      <li><strong>Compliance job status:</strong> local operational records of authorization reconfirmation and metadata checks (not YouTube API content payloads).</li>
       <li><strong>MCP authentication:</strong> a separate localhost Bearer token protects the local MCP server; it is not a Google credential.</li>
       <li>The MCP server is designed to bind to <strong>localhost only</strong>.</li>
     </ul>
@@ -112,30 +122,43 @@
 
     <h2>10. Revoking Google authorization</h2>
     <p>
-      In addition to deleting local data (below), you can revoke BTK Analytics access to your Google Account here:
-      <a href="https://security.google.com/settings/security/permissions">https://security.google.com/settings/security/permissions</a>.
+      You can revoke BTK Analytics authorization in either of these ways:
     </p>
-    <p>
-      After Google-side revocation, stored Authorized Data associated with that consent must be deleted according to YouTube API Services Developer Policies
-      (as soon as possible; within the policy windows described by YouTube).
-    </p>
+    <ul>
+      <li>
+        <strong>Through this API Client (YouTube Developer Policies III.D.2.1):</strong>
+        use the operator-controlled local command
+        <code>scripts/revoke_google_authorization.py</code>
+        with explicit confirmation. That path programmatically revokes the Google OAuth token immediately,
+        clears local authentication material so further unauthorized API access is prevented,
+        and requires deletion of Authorized Data stored by the client as soon as possible and within
+        <strong>7 calendar days</strong>.
+      </li>
+      <li>
+        <strong>Through Google security settings (III.D.2.2):</strong>
+        <a href="https://security.google.com/settings/security/permissions">https://security.google.com/settings/security/permissions</a>.
+        When consent is revoked there, associated API Data stored by the client must be deleted as soon as possible
+        and within <strong>30 calendar days</strong>. The client periodically reconfirms that authorization tokens remain valid.
+      </li>
+    </ul>
 
     <h2>11. Local data deletion procedure</h2>
     <p>
       Deleting data stored by BTK Analytics does <strong>not</strong> delete any data stored by YouTube.
-      To change or delete content on YouTube itself, use YouTube Studio or another authorized YouTube application.
+      To change or delete content on YouTube itself, use YouTube Studio or another authorized YouTube application
+      that supports deleting that YouTube-side data.
     </p>
     <p>To delete locally stored BTK Analytics data on the operator machine:</p>
     <ol>
       <li>Stop the MCP server, local dashboard, and collector processes if running.</li>
-      <li>Delete or clear the local encrypted token store file under the analytics project <code>data/tokens/</code> directory.</li>
-      <li>Delete or clear the local SQLite database file configured for analytics snapshots/history (default under the project <code>data/</code> directory).</li>
-      <li>Delete any local encrypted backups under <code>data/backups/</code> if present.</li>
-      <li>Optionally revoke Google access via the permissions link in section 10.</li>
+      <li>Use the local deletion tool <code>scripts/delete_data.py</code> (dry-run preview first; execute only after reviewing the manifest), and/or manually delete or clear the local encrypted token store under <code>data/tokens/</code>, the SQLite analytics database under <code>data/</code>, and any encrypted backups under <code>data/backups/</code>.</li>
+      <li>Optionally revoke Google access via the in-client revoke command (section 10) or the Google permissions link.</li>
     </ol>
     <p>
-      A dedicated in-product delete/revoke automation path is a compliance backlog item; until then, the file-deletion steps above are the supported local deletion method.
-      Operator-requested deletion of locally stored user-related data should be completed as soon as possible and within <strong>7 calendar days</strong>.
+      When you request deletion of locally stored user-related / Authorized Data, the client deletes it as soon as possible
+      and within <strong>7 calendar days</strong> (YouTube Developer Policies III.E.4.g).
+      The deletion tool supports dry-run preview, scoped video/channel deletion, a deletion manifest, a count-only audit trail,
+      and registration of backup deletion obligations so restores cannot reintroduce data that was required to be deleted.
     </p>
 
     <h2>12. Retention notes</h2>
@@ -143,6 +166,12 @@
       <li><strong>Authorized own-channel statistics</strong> retrieved with OAuth may be retained for analytics history, subject to periodic reconfirmation of authorization and deleted-video checks required by YouTube policy.</li>
       <li><strong>Other Authorized metadata</strong> (for example titles stored locally) must be refreshed or deleted within <strong>30 calendar days</strong> unless a narrower rule applies.</li>
       <li><strong>Non-Authorized / public competitor statistics</strong> must not be retained longer than <strong>30 calendar days</strong> without refresh or deletion.</li>
+      <li><strong>Authorization reconfirmation:</strong> the client periodically verifies that Google authorization remains valid, required read-only scopes remain available, and the configured channel identity matches; temporary network/API failures are not treated as revocation.</li>
+      <li><strong>Deleted / inaccessible videos:</strong> previously stored video IDs are checked in batches; temporary API errors do not wipe history; confirmed missing videos are handled conservatively before metadata disable/deletion recommendations.</li>
+      <li><strong>User-requested local deletion:</strong> within <strong>7 calendar days</strong> (III.E.4.g).</li>
+      <li><strong>API Client revocation:</strong> token revoked immediately; Authorized Data deleted within <strong>7 calendar days</strong> (III.D.2.1).</li>
+      <li><strong>Google security-settings revocation:</strong> associated API Data deleted within <strong>30 calendar days</strong> (III.D.2.2).</li>
+      <li><strong>Extended statistical retention beyond standard limits</strong> is not claimed unless YouTube grants Analytics &amp; Reporting / III.L approval.</li>
     </ul>
 
     <h2>13. Children</h2>
